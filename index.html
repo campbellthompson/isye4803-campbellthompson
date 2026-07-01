@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Course Pages</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 2rem;
+        line-height: 1.6;
+      }
+      .card {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 1rem 1.25rem;
+        margin-bottom: 1rem;
+      }
+      a {
+        color: #0366d6;
+        font-weight: bold;
+      }
+      pre {
+        background: #f6f8fa;
+        padding: 1rem;
+        border-radius: 6px;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Course Pages</h1>
+    <p>This page includes links and previews for the NumPy notebook, Part C, and Part D.</p>
+
+    <div class="card">
+      <h2>NumPy Page</h2>
+      <p><a href="Numpy%20(1).ipynb">Open the NumPy notebook</a></p>
+    </div>
+
+    <div class="card">
+      <h2>Part C</h2>
+      <p><a href="part-c.html">Open Part C as a page</a></p>
+      <pre>Part C
+
+No additional content was provided for Part C in the current file.</pre>
+    </div>
+
+    <div class="card">
+      <h2>Part D</h2>
+      <p><a href="part-d.html">Open Part D as a page</a></p>
+      <pre>Part D
+
+There is no random seed set, so a different number will be generated.
+The random choice will select a different row each time.
+Since the sample changes, the sample mean will chnage each time.
+The path is only available for one computer, which will make it hard for others to reproduce.
+
+import numpy as np
+from pathlib import Path
+rng = np.random.default_rng(4803)
+data = rng.standard_normal((100, 3))
+sample = data[rng.choice(100, size=20, replace=False)]
+mean = sample.mean()
+print(&quot;Mean of sample:&quot;, mean)
+Path(&quot;out.txt&quot;).write_text(f&quot;Mean of sample: {mean}\n")</pre>
+    </div>
+  </body>
+</html>

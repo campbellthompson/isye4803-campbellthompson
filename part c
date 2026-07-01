@@ -1,0 +1,21 @@
+﻿Part C
+
+No additional content was provided for Part C in the current file.
+
+Part D
+
+There is no random seed set, so a different number will be generated.
+The random choice will select a different row each time.
+Since the sample changes, the sample mean will chnage each time.
+The path is only available for one computer, which will make it hard for others to reproduce.
+
+import numpy as np
+from pathlib import Path
+rng = np.random.default_rng(4803)
+data = rng.standard_normal((100, 3))
+sample = data[rng.choice(100, size=20, replace=False)]
+mean = sample.mean()
+print("Mean of sample:", mean)
+Path("out.txt").write_text(f"Mean of sample: {mean}\n")
+
+It is important to be able to reproduce content so that others can see the thought process behind your work. If code was emailed we would not be able to see the work that went into it. Reproducability helps others recreate and understand your work.
